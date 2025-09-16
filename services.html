@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Goodisoft Technologies</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2962ff;
+            --primary-light: #e3f2fd;
+            --secondary: #ff6d00;
+            --dark: #212121;
+            --light: #f5f5f5;
+            --gray: #757575;
+            --light-gray: #e0e0e0;
+            --white: #ffffff;
+            --black: #000000;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --info: #2196f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--white);
+            width: 100%;
+               
+               scroll-behavior: smooth; 
+        }
+body {
+    padding-top: 65px;
+}
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+        }
+
+        a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        .btn {
+            font-weight: 500;
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.375rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: #1a4fd8;
+            border-color: #1a4fd8;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader .loader {
+            text-align: center;
+        }
+
+        .preloader p {
+            margin-top: 1rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            font-size: 0.875rem;
+        }
+
+        .top-bar .contact-info i {
+            margin-right: 0.25rem;
+        }
+
+        .top-bar .social-links a {
+            color: var(--white);
+            margin-left: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .top-bar .social-links a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .brand {
+            color: #2962ff;
+        }
+
+        /* Navigation */
+        .navbar {
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-scrolled {
+            padding: 0.5rem 0;
+            background-color: var(--white) !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand img {
+            height: 40px;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            color: var(--dark);
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .page-header {
+           background: var(--primary) url('https://www.transparenttextures.com/patterns/brick-wall.png');
+           
+            padding: 100px 0;
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* Service Tabs */
+        .service-tabs {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .service-tabs .nav-link {
+            padding: 1rem 1.5rem;
+            color: var(--dark);
+            border-radius: 0.5rem 0.5rem 0 0;
+            margin-bottom: -1px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .service-tabs .nav-link.active {
+            background-color: var(--white);
+            color: var(--primary);
+            border-color: var(--light-gray);
+            border-bottom-color: var(--white);
+        }
+
+        .service-tabs .nav-link:hover:not(.active) {
+            background-color: var(--primary-light);
+        }
+
+        /* Service Detail Styles */
+        .service-detail {
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        .process-step {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 3rem;
+        }
+
+        .process-step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            border: none;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background-color: var(--primary-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .icon-box i {
+            font-size: 1.75rem;
+            color: var(--primary);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tech-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Case Studies */
+        .case-study-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .case-study-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .case-study-content {
+            padding: 1.5rem;
+        }
+
+        .case-study-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        /* Client Logos */
+        .client-logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .client-logo {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            max-height: 60px;
+            width: 100%;
+            object-fit: contain;
+        }
+
+        .client-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 1.25rem;
+            background-color: var(--light);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .faq-answer {
+            padding: 0 1.25rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.25rem;
+            max-height: 500px;
+        }
+
+        /* Team Section */
+        .team-member {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--primary-light);
+        }
+
+        .team-expertise {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .expertise-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+        }
+
+        /* Trust Indicators */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .trust-badge {
+            text-align: center;
+            max-width: 150px;
+        }
+
+        .trust-badge i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+           background: var(--primary) url('https://www.transparenttextures.com/patterns/asfalt.png');
+          
+            color: var(--white);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark);
+        }
+
+        .footer a {
+            color: var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1199.98px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .page-header {
+                text-align: center;
+                padding: 5rem 0 4rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.25rem;
+            }
+
+            .navbar-nav {
+                padding-top: 1rem;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 0.5rem 0;
+            }
+
+            .service-tabs {
+                margin-bottom: 2rem;
+            }
+
+            .process-step {
+                padding-left: 70px;
+            }
+
+            .client-logo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .page-header {
+                text-align: center;
+                padding: 4rem 0 3rem;
+            }
+
+            .process-step {
+                padding-left: 0;
+                padding-top: 70px;
+                text-align: center;
+                margin-bottom: 2.5rem;
+            }
+
+            .process-step-number {
+                left: 50%;
+                transform: translateX(-50%);
+                top: -10px;
+            }
+
+            .section-padding {
+                padding: 60px 0;
+            }
+
+            .service-detail {
+                padding: 60px 0;
+            }
+
+            .icon-box {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 1rem;
+            }
+
+            .icon-box i {
+                font-size: 1.5rem;
+            }
+
+            .service-tabs .nav-link {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .case-study-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .stat-item {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .client-logo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 1rem;
+            }
+
+            .trust-badges {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                margin-bottom: 2rem;
+            }
+
+            .process-step {
+                padding-top: 60px;
+            }
+
+            .process-step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .footer .col-lg-2,
+            .footer .col-lg-3,
+            .footer .col-lg-4 {
+                margin-bottom: 2rem;
+            }
+
+            .footer .social-links {
+                margin-top: 1rem;
+            }
+
+            .service-tabs .nav-item {
+                width: 100%;
+                text-align: center;
+            }
+
+            .client-logo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 400px) {
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .process-step {
+                padding-top: 55px;
+            }
+
+            .process-step-number {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+
+            .icon-box {
+                width: 45px;
+                height: 45px;
+            }
+
+            .icon-box i {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <h4 class="brand">
+                    <img class="rounded-circle mx-1" alt="Goodisoft Technologies Logo"
+                        src="images/goodie_logo_enhanced.png" />
+                    GoodiSoft
+                </h4>
+            </a>
+            <button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"
+                class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="learning.html">Free Learning</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a class="btn btn-primary ms-lg-3 mt-3 mt-lg-0" href="it-application.html">Apply for IT</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header" data-aos="fade-in">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Our Services</h1>
+            <p class="lead mb-0">Providing Comprehensive Digital Solutions to Drive Your Success</p>
+        </div>
+    </header>
+
+    <section class="pt-5">
+        <div class="container">
+            <ul class="nav nav-tabs service-tabs justify-content-center" id="serviceTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="web-tab" data-bs-toggle="tab" data-bs-target="#web"
+                        type="button" role="tab" aria-controls="web" aria-selected="true">
+                        <i class="fas fa-globe me-2"></i>Web Development
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="mobile-tab" data-bs-toggle="tab" data-bs-target="#mobile" type="button"
+                        role="tab" aria-controls="mobile" aria-selected="false">
+                        <i class="fas fa-mobile-alt me-2"></i>Mobile Apps
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="ai-tab" data-bs-toggle="tab" data-bs-target="#ai" type="button"
+                        role="tab" aria-controls="ai" aria-selected="false">
+                        <i class="fas fa-brain me-2"></i>AI & ML
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="data-tab" data-bs-toggle="tab" data-bs-target="#data" type="button"
+                        role="tab" aria-controls="data" aria-selected="false">
+                        <i class="fas fa-database me-2"></i>Data Science
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="blockchain-tab" data-bs-toggle="tab" data-bs-target="#blockchain"
+                        type="button" role="tab" aria-controls="blockchain" aria-selected="false">
+                        <i class="fas fa-link me-2"></i>Blockchain
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section-padding pt-0">
+        <div class="container">
+            <div class="tab-content" id="serviceTabsContent">
+                <div class="tab-pane fade show active" id="web" role="tabpanel" aria-labelledby="web-tab">
+                    <div class="row align-items-center g-5 mb-5">
+                        <div class="col-lg-6" data-aos="fade-right">
+                            <img src="images/web dev.png" width="100%"
+                                alt="Web Development" class="img-fluid rounded shadow">
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <h2 class="mb-4">Web Development</h2>
+                            <p>We build responsive, high-performance websites and web applications tailored to your
+                                specific business needs. From simple informational sites to complex e-commerce platforms
+                                and custom web portals, our solutions are designed to deliver exceptional user
+                                experiences and drive engagement.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Custom Website
+                                    Design & Development</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>E-commerce
+                                    Solutions</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Content Management
+                                    Systems (CMS)</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Web Application
+                                    Development</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-primary mt-3">Start Web Project</a>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <h3 class="mb-4">Web Development Success Stories</h3>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up">
+                            <div class="case-study-card">
+                                <img src="images/e-commerce portal.webp" alt="E-commerce Platform"
+                                    class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>E-commerce Platform</h5>
+                                    <p>Built a custom e-commerce solution with advanced inventory management.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">40%</div>
+                                            <div class="stat-label">Sales Increase</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">2.5s</div>
+                                            <div class="stat-label">Load Time</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="case-study-card">
+                                <img src="images/coporate portal.jpg" alt="Corporate Portal" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>Corporate Portal</h5>
+                                    <p>Developed an internal portal for a large enterprise with custom workflow
+                                        automation.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">60%</div>
+                                            <div class="stat-label">Efficiency Gain</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">500+</div>
+                                            <div class="stat-label">Daily Users</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="case-study-card">
+                                <img src="images/learninghub.PNG" alt="Educational Platform" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>Educational Platform</h5>
+                                    <p>Created an LMS platform with interactive features for remote learning.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">10K+</div>
+                                            <div class="stat-label">Active Users</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">4.8/5</div>
+                                            <div class="stat-label">User Rating</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-lg-8 mx-auto">
+                            <h3 class="mb-4">Frequently Asked Questions</h3>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    How long does it take to develop a website? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>The timeline depends on the complexity of your project. A basic website can take
+                                        2-4 weeks, while a complex web application may take 3-6 months. We'll provide a
+                                        detailed timeline after understanding your requirements.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    Do you provide website maintenance? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Yes, we offer comprehensive maintenance plans that include regular updates,
+                                        security monitoring, backups, and technical support to keep your website running
+                                        smoothly.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    Can you redesign my existing website? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Absolutely! We specialize in website redesigns that improve both aesthetics and
+                                        functionality while maintaining your existing content and SEO value.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <div class="bg-light p-4 rounded">
+                                <h4 class="mb-3">Related Services</h4>
+                                <p>Consider complementing your web project with our <a href="#mobile"
+                                        class="service-link">mobile app development</a> or <a href="#data"
+                                        class="service-link">data analytics</a> services for a complete digital
+                                    solution.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="mobile" role="tabpanel" aria-labelledby="mobile-tab">
+                    <div class="row align-items-center g-5 mb-5">
+                        <div class="col-lg-6 order-lg-1 order-2" data-aos="fade-right">
+                            <h2 class="mb-4">Mobile App Development</h2>
+                            <p>We create intuitive and powerful mobile applications for iOS and Android. Whether you
+                                need a native app for optimal performance or a cross-platform solution to reach a wider
+                                audience, our team has the expertise to bring your mobile vision to life.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Native iOS &
+                                    Android Development</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Cross-Platform App
+                                    Development</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>UI/UX Design for
+                                    Mobile</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>App Maintenance &
+                                    Support</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-primary mt-3">Discuss Mobile App</a>
+                        </div>
+                        <div class="col-lg-6 order-lg-2 order-1" data-aos="fade-left">
+                            <img src="images/android app.avif"
+                                alt="Mobile App Development" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+
+                    </div>
+
+                <div class="tab-pane fade" id="ai" role="tabpanel" aria-labelledby="ai-tab">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6" data-aos="fade-right">
+                            <img src="images/aiml.jpeg"
+                                alt="AI & Machine Learning" width="100%" class="img-fluid rounded shadow">
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <h2 class="mb-4">AI & Machine Learning</h2>
+                            <p>Leverage the power of Artificial Intelligence and Machine Learning to automate processes,
+                                gain valuable insights, and create intelligent products. We develop custom AI solutions
+                                that help you solve complex business challenges and stay ahead of the competition.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Custom AI Model
+                                    Development</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Natural Language
+                                    Processing (NLP)</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Computer Vision
+                                </li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Predictive
+                                    Analytics</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-primary mt-3">Explore AI Solutions</a>
+                        </div>
+                    </div>
+
+                    </div>
+
+                <div class="tab-pane fade" id="data" role="tabpanel" aria-labelledby="data-tab">
+                    <div class="row align-items-center g-5 mb-5">
+                        <div class="col-lg-6 order-lg-1 order-2" data-aos="fade-right">
+                            <h2 class="mb-4">Data Science & Analytics</h2>
+                            <p>Transform your raw data into actionable insights with our comprehensive data science
+                                services. We help you make data-driven decisions, uncover hidden patterns, and predict
+                                future trends to drive business growth and innovation.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Data Analysis &
+                                    Visualization</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Predictive
+                                    Modeling</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Business
+                                    Intelligence Solutions</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Big Data
+                                    Processing</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Data Engineering
+                                </li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Custom Dashboard
+                                    Development</li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-primary mt-3">Explore Data Solutions</a>
+                        </div>
+                        <div class="col-lg-6 order-lg-2 order-1" data-aos="fade-left">
+                            <img src="images/data science2.jpeg" width="100%"
+                                alt="Data Science & Analytics" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <h3 class="mb-4">Data Science Success Stories</h3>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up">
+                            <div class="case-study-card">
+                                <img src="images/sales forcasting.PNG"
+                                    alt="Sales Forecasting" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>Sales Forecasting System</h5>
+                                    <p>Developed a predictive model that accurately forecasts sales trends and inventory
+                                        needs.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">92%</div>
+                                            <div class="stat-label">Forecast Accuracy</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">30%</div>
+                                            <div class="stat-label">Inventory Cost Reduction</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="case-study-card">
+                                <img src="images/customer analytics.png"
+                                    alt="Customer Analytics" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>Customer Analytics Platform</h5>
+                                    <p>Built a comprehensive customer analytics solution that segments users and
+                                        predicts churn.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">25%</div>
+                                            <div class="stat-label">Churn Reduction</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">18%</div>
+                                            <div class="stat-label">Revenue Increase</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="case-study-card">
+                                <img src="images/ceo_performance_dashboard.png"
+                                    alt="Operational Analytics" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>Operational Efficiency Dashboard</h5>
+                                    <p>Created a real-time dashboard that visualizes key operational metrics and
+                                        identifies bottlenecks.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">40%</div>
+                                            <div class="stat-label">Efficiency Improvement</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">$1.2M</div>
+                                            <div class="stat-label">Cost Savings</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-lg-8 mx-auto">
+                            <h3 class="mb-4">Frequently Asked Questions</h3>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    What types of data can you work with? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We work with structured data (databases, spreadsheets) and unstructured data
+                                        (text, images, sensor data). Our team has experience with various data formats
+                                        and can help you organize and clean your data for analysis.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    How do you ensure data privacy and security? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We follow strict data security protocols, including encryption, access controls,
+                                        and compliance with regulations like GDPR. We can work with anonymized or
+                                        synthetic data when privacy is a concern.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    What tools and technologies do you use? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We use a variety of tools including Python, R, SQL, TensorFlow, PyTorch, Tableau,
+                                        Power BI, and various cloud platforms like AWS, Azure, and Google Cloud. We
+                                        choose the best tools for your specific needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <div class="bg-light p-4 rounded">
+                                <h4 class="mb-3">Related Services</h4>
+                                <p>Consider complementing your data science project with our <a href="#ai"
+                                        class="service-link">AI & machine learning</a> or <a href="#web"
+                                        class="service-link">custom dashboard development</a> services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="blockchain" role="tabpanel" aria-labelledby="blockchain-tab">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6" data-aos="fade-right">
+                            <img src="images/blockchain.jpeg" width="100%"
+                                alt="Blockchain Development" class="img-fluid rounded shadow">
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <h2 class="mb-4">Blockchain Development</h2>
+                            <p>Leverage the power of blockchain technology to create transparent, secure, and
+                                decentralized solutions. From cryptocurrency wallets to smart contracts and
+                                decentralized applications, we help you harness blockchain's potential for your
+                                business.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Smart Contract
+                                    Development</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Decentralized
+                                    Applications (dApps)</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Cryptocurrency
+                                    Wallets</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Tokenization
+                                    Solutions</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Blockchain
+                                    Integration</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>NFT Marketplaces
+                                </li>
+                            </ul>
+                            <a href="contact.html" class="btn btn-primary mt-3">Discuss Blockchain Project</a>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <h3 class="mb-4">Blockchain Success Stories</h3>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up">
+                            <div class="case-study-card">
+                                <img src="https://placehold.co/400x300/e3f2fd/2962ff?text=Supply+Chain+Blockchain"
+                                    alt="Supply Chain Blockchain" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>Supply Chain Transparency</h5>
+                                    <p>Developed a blockchain solution for tracking products through the supply chain.
+                                    </p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">100%</div>
+                                            <div class="stat-label">Traceability</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">60%</div>
+                                            <div class="stat-label">Process Efficiency</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="case-study-card">
+                                <img src="https://placehold.co/400x300/e3f2fd/2962ff?text=NFT+Marketplace"
+                                    alt="NFT Marketplace" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>NFT Marketplace</h5>
+                                    <p>Created a custom NFT marketplace for digital artists to sell their work.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">$4.2M</div>
+                                            <div class="stat-label">Total Sales</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">15K+</div>
+                                            <div class="stat-label">Active Users</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="case-study-card">
+                                <img src="https://placehold.co/400x300/e3f2fd/2962ff?text=Smart+Contracts"
+                                    alt="Smart Contracts" class="case-study-img">
+                                <div class="case-study-content">
+                                    <h5>Smart Contract Platform</h5>
+                                    <p>Developed a platform for creating and executing smart contracts for legal
+                                        agreements.</p>
+                                    <div class="case-study-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">99.9%</div>
+                                            <div class="stat-label">Uptime</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">0</div>
+                                            <div class="stat-label">Disputes</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-lg-8 mx-auto">
+                            <h3 class="mb-4">Frequently Asked Questions</h3>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    Which blockchain platforms do you work with? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We have experience with various blockchain platforms including Ethereum, Binance
+                                        Smart Chain, Solana, Polkadot, and Hyperledger. We'll help you choose the right
+                                        platform based on your project requirements.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    How secure are blockchain solutions? <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Blockchain technology is inherently secure due to its decentralized and immutable
+                                        nature. We follow best practices for smart contract security and conduct
+                                        thorough audits to ensure your solution is secure.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    Can blockchain be integrated with existing systems? <i
+                                        class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Yes, we can integrate blockchain solutions with your existing systems through
+                                        APIs and custom middleware. This allows you to leverage blockchain benefits
+                                        while maintaining your current infrastructure.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <div class="bg-light p-4 rounded">
+                                <h4 class="mb-3">Related Services</h4>
+                                <p>Consider complementing your blockchain project with our <a href="#web"
+                                        class="service-link">web development</a> or <a href="#mobile"
+                                        class="service-link">mobile app</a> services for a complete solution.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Trusted By Industry Leaders</h2>
+                <p class="text-muted">We've helped businesses of all sizes achieve their digital goals</p>
+            </div>
+            <div class="client-logo-grid">
+             <img alt="Client Logo 1" src="https://placehold.co/150x50/f0f0f0/aaaaaa?text=InnovateCorp"  />
+                <img alt="Client Logo 2" src="https://placehold.co/150x50/f0f0f0/aaaaaa?text=QuantumLeap" />
+                <img alt="Client Logo 3" src="https://placehold.co/150x50/f0f0f0/aaaaaa?text=ApexGlobal" />
+                <img alt="Client Logo 4" src="https://placehold.co/150x50/f0f0f0/aaaaaa?text=FutureTech" />
+                <img alt="Client Logo 5" src="https://placehold.co/150x50/f0f0f0/aaaaaa?text=SynergyInc" />
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="mb-3">Why Choose Us?</h2>
+                <p class="lead">Your Trusted Partner in Digital Innovation</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="icon-box mx-auto mb-3"><i class="fas fa-users"></i></div>
+                        <h5 class="mb-3">Expert Team</h5>
+                        <p class="text-muted">Our team consists of highly skilled and experienced professionals
+                            dedicated to delivering top-quality solutions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="icon-box mx-auto mb-3"><i class="fas fa-lightbulb"></i></div>
+                        <h5 class="mb-3">Innovative Solutions</h5>
+                        <p class="text-muted">We stay at the forefront of technology to provide you with innovative and
+                            future-proof solutions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100 p-4 text-center">
+                        <div class="icon-box mx-auto mb-3"><i class="fas fa-handshake"></i></div>
+                        <h5 class="mb-3">Client-Centric Approach</h5>
+                        <p class="text-muted">We work closely with our clients to understand their unique needs and
+                            deliver tailored solutions that exceed expectations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-badges mt-5">
+                <div class="trust-badge">
+                    <i class="fas fa-award"></i>
+                    <h6>Quality Guarantee</h6>
+                    <p class="small">100% satisfaction</p>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-clock"></i>
+                    <h6>On-Time Delivery</h6>
+                    <p class="small">Always meet deadlines</p>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-lock"></i>
+                    <h6>Secure Development</h6>
+                    <p class="small">Security first approach</p>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-headset"></i>
+                    <h6>24/7 Support</h6>
+                    <p class="small">Always available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Meet Our Experts</h2>
+                <p class="lead">Our skilled team specializes in different technologies</p>
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-6" data-aos="fade-up">
+                    <div class="team-member">
+                        <img src="images/goodie.jpg" alt="Essien Etim" class="team-img">
+                        <h5>Essien Etim</h5>
+                        <p>Senior Web Developer</p>
+                        <div class="team-expertise">
+                            <span class="expertise-badge">React</span>
+                            <span class="expertise-badge">Node.js</span>
+                            <span class="expertise-badge">TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-member">
+                        <img src="images/madam.jpg" alt="Caroline" class="team-img">
+                        <h5>Essien Caroline</h5>
+                        <p>Mobile App Specialist</p>
+                        <div class="team-expertise">
+                            <span class="expertise-badge">Flutter</span>
+                            <span class="expertise-badge">iOS</span>
+                            <span class="expertise-badge">Android</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-member">
+                        <img src="images/emma.jpg" alt="Emmanuel"
+                            class="team-img">
+                        <h5>Emmanuel</h5>
+                        <p>AI/ML Engineer</p>
+                        <div class="team-expertise">
+                            <span class="expertise-badge">Python</span>
+                            <span class="expertise-badge">TensorFlow</span>
+                            <span class="expertise-badge">NLP</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-member">
+                        <img src="images/chibuike.jpg" alt="Chibuike"
+                            class="team-img">
+                        <h5>Chibuike Anthony</h5>
+                        <p>Data Scientist</p>
+                        <div class="team-expertise">
+                            <span class="expertise-badge">R</span>
+                            <span class="expertise-badge">SQL</span>
+                            <span class="expertise-badge">Tableau</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-detail">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="text-center mb-5" data-aos="fade-up">
+                        <span class="text-primary fw-bold">OUR PROCESS</span>
+                        <h2 class="mb-3">How We Deliver Excellence</h2>
+                        <p class="text-muted">Our structured approach ensures we deliver high-quality solutions that
+                            meet your business objectives.</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6" data-aos="fade-right">
+                            <div class="process-step">
+                                <div class="process-step-number">1</div>
+                                <h4>Discovery & Planning</h4>
+                                <p>We begin by thoroughly understanding your business needs, goals, and challenges to
+                                    create a comprehensive project plan.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-step-number">2</div>
+                                <h4>Design & Prototyping</h4>
+                                <p>Our design team creates intuitive user interfaces and experiences, followed by
+                                    interactive prototypes for your feedback.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-step-number">3</div>
+                                <h4>Development</h4>
+                                <p>Our developers build your solution using agile methodologies, ensuring regular
+                                    updates and transparency throughout the process.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <div class="process-step">
+                                <div class="process-step-number">4</div>
+                                <h4>Testing & Quality Assurance</h4>
+                                <p>We conduct rigorous testing to ensure your solution is robust, secure, and performs
+                                    flawlessly across all scenarios.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-step-number">5</div>
+                                <h4>Deployment</h4>
+                                <p>We manage the entire deployment process, ensuring a smooth transition to production
+                                    with minimal disruption.</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="process-step-number">6</div>
+                                <h4>Support & Maintenance</h4>
+                                <p>Our relationship continues after launch with ongoing support, maintenance, and
+                                    optimization services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <span class="text-primary fw-bold">TECHNOLOGY STACK</span>
+                    <h2 class="mb-4">Cutting-Edge Technologies</h2>
+                    <p class="mb-4">We leverage the latest technologies and frameworks to build scalable, secure, and
+                        high-performance solutions tailored to your specific needs.</p>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box me-3"><i class="fab fa-react"></i></div>
+                                <h5 class="mb-0">Frontend Development</h5>
+                            </div>
+                            <p class="text-muted">React, Angular, Vue.js, HTML5, CSS3, JavaScript, TypeScript</p>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box me-3"><i class="fas fa-server"></i></div>
+                                <h5 class="mb-0">Backend Development</h5>
+                            </div>
+                            <p class="text-muted">Node.js, Python, PHP, Java, .NET, Ruby on Rails</p>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box me-3"><i class="fas fa-mobile"></i></div>
+                                <h5 class="mb-0">Mobile Development</h5>
+                            </div>
+                            <p class="text-muted">Flutter, React Native, iOS Swift, Android Kotlin</p>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box me-3"><i class="fas fa-database"></i></div>
+                                <h5 class="mb-0">Database & Cloud</h5>
+                            </div>
+                            <p class="text-muted">MySQL, MongoDB, PostgreSQL, AWS, Azure, Google Cloud</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=2670&auto=format&fit=crop"
+                        alt="Technology Stack" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section section-padding text-white">
+        <div class="container text-center">
+            <div data-aos="fade-up">
+                <h2 class="mb-3">Ready to Start Your Project?</h2>
+                <p class="lead mb-4">Let's discuss how we can help transform your ideas into digital reality.</p>
+                <a href="contact.html" class="btn btn-light me-2 mb-2 mb-md-0">Contact Us</a>
+                <a href="it-application.html" class="btn btn-outline-light">Apply for IT</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer pt-5 pb-3 text-white-50">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <img style="border-radius: 0.5rem; width: 80px; height: auto;"
+                        alt="Goodisoft Technologies White Logo" class="mb-3" src="images/goodie_logo_enhanced.png" />
+                    <img alt="Goodisoft Technologies White Logo" class="mb-3"
+                        src="https://placehold.co/180x50/212121/ffffff?text=GoodiSoft&amp;font=poppins" />
+                    <p>Delivering innovative solutions and empowering the next generation of tech professionals.</p>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="services.html">Services</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <h5 class="text-white mb-4">Our Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="services.html">Web Development</a></li>
+                        <li class="mb-2"><a href="services.html">Mobile App Development</a></li>
+                        <li class="mb-2"><a href="services.html">AI &amp; Machine Learning</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="text-white mb-4">Connect</h5>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/Goodisoft"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/GoodisoftTech"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" />
+            <div class="text-center">
+                <p class="mb-0">© 2024 Goodisoft Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top btn btn-primary rounded-circle shadow">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+
+            const backToTopButton = document.querySelector('.back-to-top');
+            if (backToTopButton) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        backToTopButton.classList.add('active');
+                    } else {
+                        backToTopButton.classList.remove('active');
+                    }
+                });
+                backToTopButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 50) {
+                        navbar.classList.add('navbar-scrolled');
+                    } else {
+                        navbar.classList.remove('navbar-scrolled');
+                    }
+                });
+            }
+
+            // FAQ toggle functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqItem = question.parentElement;
+                    faqItem.classList.toggle('active');
+
+                    const icon = question.querySelector('i');
+                    if (faqItem.classList.contains('active')) {
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+
+            // Service link smooth scrolling
+            const serviceLinks = document.querySelectorAll('.service-link');
+            serviceLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetTab = document.querySelector(`${targetId}-tab`);
+                    if (targetTab) {
+                        // Bootstrap tab activation
+                        const tab = new bootstrap.Tab(targetTab);
+                        tab.show();
+
+                        // Scroll to tabs section
+                        document.querySelector('.service-tabs').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // NEW: Refresh AOS on tab change to fix animation delays
+            const tabTriggers = document.querySelectorAll('button[data-bs-toggle="tab"]');
+            tabTriggers.forEach(tabTrigger => {
+                tabTrigger.addEventListener('shown.bs.tab', event => {
+                    AOS.refresh();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
