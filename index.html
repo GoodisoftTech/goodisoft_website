@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoodiSoft IT Solutions</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Library for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --secondary-blue: #0d47a1;
+            --light-blue: #e8f0fe;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #5f6368;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+        
+        .navbar-brand i {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--primary-blue);
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: black;
+        }
+        
+        
+        
+        
+        .apply-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Carousel Styles */
+        .carousel-item {
+            height: 600px;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .carousel-caption {
+            bottom: 180px;
+            text-align: left;
+            max-width: 600px;
+        }
+        
+        .carousel-caption h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .carousel-caption p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .hero-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Section Titles */
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        /* Service Cards */
+        .service-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            height: 100%;
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .read-more-btn {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .read-more-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        /* Portfolio Section */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 115, 232, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-title {
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        /* Testimonial Cards */
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            transition: all 0.4s;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .client-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .client-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .client-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .client-position {
+            color: var(--primary-blue);
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+         /* Auto Scroll Section */
+        .auto-scroll-section {
+            background-color: var(--light-gray);
+            padding: 80px 0;
+            overflow: hidden;
+        }
+        
+        .scrolling-track {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            gap: 20px;
+            padding: 10px;
+        }
+        
+        .scrolling-track:hover {
+            animation-play-state: paused;
+        }
+        
+        .scrolling-card {
+            flex: 0 0 300px;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .scrolling-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+            
+        .scrolling-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .scrolling-content {
+            padding: 15px;
+        }
+        
+        .scrolling-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-blue);
+        }
+
+             
+        /* Animations */
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-300px * 6 - 20px * 6));
+            }
+        }
+        
+        .slide-left {
+            animation: slideInLeft 1s ease forwards;
+        }
+        
+        .slide-right {
+            animation: slideInRight 1s ease forwards;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 1s ease forwards;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+         
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        
+        /* Skills Section */
+        .skill-item {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .circular-progress {
+            position: relative;
+            height: 150px;
+            width: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-blue) var(--progress), var(--light-blue) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .circular-progress::before {
+            content: "";
+            position: absolute;
+            height: 130px;
+            width: 130px;
+            border-radius: 50%;
+            background-color: white;
+        }
+        
+        .progress-value {
+            position: relative;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: #333;
+            margin-top: 10px;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(26, 115, 232, 0.25);
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: black;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            background-color: white;
+            color: white;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        /* Enhanced Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+          
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* Work Progress Section */
+        .work-progress {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .progress-img {
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+        }
+        
+        .progress-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .progress-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .tech-reasons {
+            background-color: white;
+            color: var(--primary-blue);
+            padding: 40px;
+            border-radius: 15px;
+        }
+        
+        .tech-reasons h3 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .reason-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .reason-icon {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        /* Contact Info Section */
+        .contact-info-section {
+            padding: 80px 0;
+        }
+        
+        .info-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .info-card p {
+            color: var(--dark-gray);
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 0 0 80px;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            height: 450px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .carousel-caption {
+                bottom: 100px;
+            }
+            
+            .carousel-caption h2 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 500px;
+            }
+            
+            .carousel-caption {
+                bottom: 60px;
+            }
+            
+            .carousel-caption h2 {
+                font-size: 28px;
+            }
+            
+            .carousel-caption p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="icon"> <img src="./img/mmm.jpg" alt=" " width="50px"></i> GoodiSoft
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link " href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./About us.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Services.html">Services</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Contact.html">Contacts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Gallery.html">Gallery</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="./Learning.html">Learning</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn apply-btn" href="./Apply IT.html">Apply for IT</a>
+                    </li>
+                   
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel -->
+    <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1500&q=80');">
+                <div class="carousel-caption">
+                    <h2 data-aos="fade-right" data-aos-duration="1000">Innovative IT Solutions for Your Business</h2>
+                    <p data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">We provide cutting-edge technology services to help your business grow in the digital age.</p>
+                    <a href="#" class="hero-btn" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="400">Get Started</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1500&q=80');">
+                <div class="carousel-caption">
+                    <h2 data-aos="fade-left" data-aos-duration="1000">Web & Mobile Development</h2>
+                    <p data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">Creating responsive and user-friendly applications for all platforms.</p>
+                    <a href="#" class="hero-btn" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="400">Our Projects</a>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1500&q=80');">
+                <div class="carousel-caption">
+                    <h2 data-aos="fade-up" data-aos-duration="1000">Digital Transformation Services</h2>
+                    <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Let us help you transform your business with our expert digital solutions.</p>
+                    <a href="#" class="hero-btn" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services-section py-5" style="margin-top: 20px;">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Our Services</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card text-center">
+                        <i class="fas fa-paint-brush service-icon"></i>
+                        <h3>Web Designing</h3>
+                        <p>Beautiful, intuitive designs that captivate your audience and reflect your brand identity.</p>
+                        <button class="read-more-btn">Read More</button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <i class="fas fa-code service-icon"></i>
+                        <h3>Web Development</h3>
+                        <p>Robust, scalable websites and web applications built with the latest technologies.</p>
+                        <button class="read-more-btn">Read More</button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card text-center">
+                        <i class="fas fa-search service-icon"></i>
+                        <h3>Search Engine Optimization</h3>
+                        <p>Increase your visibility and organic traffic with our comprehensive SEO strategies.</p>
+                        <button class="read-more-btn">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="zoom-in-up">Recent Work</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="zoom-out-right">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Project 1" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3 class="portfolio-title">E-Commerce Platform</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-out-up">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1436&q=80" alt="Project 2" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3 class="portfolio-title">Corporate Website</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="zoom-out-left">
+                    <div class="portfolio-item">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Project 3" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h3 class="portfolio-title">Mobile Application</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonial-section py-5">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Client Testimonials</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-right">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"GoodiSoft transformed our online presence completely. Their web development team delivered beyond our expectations."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client 1" class="client-img">
+                            <div>
+                                <h5 class="client-name">John Smith</h5>
+                                <p class="client-position">CEO, TechCorp</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The SEO results we've seen in just 3 months are incredible. Our traffic has increased by 250%!"</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client 2" class="client-img">
+                            <div>
+                                <h5 class="client-name">Sarah Johnson</h5>
+                                <p class="client-position">Marketing Director, RetailCo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-left">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Their design team created a website that perfectly represents our brand. The user experience is flawless."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client 3" class="client-img">
+                            <div>
+                                <h5 class="client-name">Michael Brown</h5>
+                                <p class="client-position">Founder, DesignHub</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Our Courses</h2>
+            <p class="text-center mb-5" data-aos="fade-up" data-aos-delay="100">We offer comprehensive IT training programs designed to equip you with the skills needed in today's digital world.</p>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="flip-left" data-aos-delay="100">
+                    <div class="service-card text-center">
+                        <i class="fas fa-laptop-code service-icon"></i>
+                        <h3>Web Development</h3>
+                        <p>Learn front-end and back-end development with HTML, CSS, JavaScript, PHP, and more.</p>
+                        <button class="read-more-btn">Learn More</button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="flip-left" data-aos-delay="200">
+                    <div class="service-card text-center">
+                        <i class="fas fa-mobile-alt service-icon"></i>
+                        <h3>Mobile App Development</h3>
+                        <p>Build native and cross-platform mobile applications for iOS and Android.</p>
+                        <button class="read-more-btn">Learn More</button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="flip-left" data-aos-delay="300">
+                    <div class="service-card text-center">
+                        <i class="fas fa-chart-line service-icon"></i>
+                        <h3>Digital Marketing</h3>
+                        <p>Master SEO, social media marketing, email campaigns, and analytics.</p>
+                        <button class="read-more-btn">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section py-5">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Latest News</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80" class="card-img-top" alt="News 1" height="200" style="object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">GoodiSoft Launches New Coding Bootcamp</h5>
+                            <p class="card-text">We're excited to announce our new intensive coding bootcamp designed to turn beginners into job-ready developers in just 12 weeks.</p>
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4" data-aos="fade-left" data-aos-delay="200">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1580&q=80" class="card-img-top" alt="News 2" height="200" style="object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Company Wins Award for Innovative IT Solutions</h5>
+                            <p class="card-text">GoodiSoft has been recognized as the most innovative IT company of the year for our groundbreaking work in AI integration.</p>
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4" data-aos="fade-right" data-aos-delay="300">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="News 3" height="200" style="object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Partnership with Tech Giants</h5>
+                            <p class="card-text">We've formed strategic partnerships with leading tech companies to bring cutting-edge solutions to our clients.</p>
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4" data-aos="fade-left" data-aos-delay="400">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="card-img-top" alt="News 4" height="200" style="object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">New Office Opening in Silicon Valley</h5>
+                            <p class="card-text">GoodiSoft is expanding! Our new Silicon Valley office will allow us to better serve our West Coast clients.</p>
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+      <!-- Auto Scroll Section -->
+    <section class="auto-scroll-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Our Latest Work</h2>
+            
+            <div class="scrolling-container">
+                <div class="scrolling-track">
+                    <!-- Scrolling Card 1 -->
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1172&q=80" alt="Web Development" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>Web Development</h3>
+                            <p>Modern responsive websites</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Scrolling Card 2 -->
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Mobile Apps" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>Mobile Apps</h3>
+                            <p>iOS & Android applications</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Scrolling Card 3 -->
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" alt="UI/UX Design" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>UI/UX Design</h3>
+                            <p>User-centered design solutions</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Scrolling Card 4 -->
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Cloud Solutions" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>Cloud Solutions</h3>
+                            <p>Scalable cloud infrastructure</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Scrolling Card 5 -->
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="AI & ML" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>AI & ML</h3>
+                            <p>Intelligent solutions</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Scrolling Card 6 -->
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1115&q=80" alt="Data Analytics" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>Data Analytics</h3>
+                            <p>Data-driven insights</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Duplicate cards for seamless scrolling -->
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1172&q=80" alt="Web Development" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>Web Development</h3>
+                            <p>Modern responsive websites</p>
+                        </div>
+                    </div>
+                    
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Mobile Apps" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>Mobile Apps</h3>
+                            <p>iOS & Android applications</p>
+                        </div>
+                    </div>
+                    
+                    <div class="scrolling-card">
+                        <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&q=80" alt="UI/UX Design" class="scrolling-img">
+                        <div class="scrolling-content">
+                            <h3>UI/UX Design</h3>
+                            <p>User-centered design solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Skills Section -->
+    <section class="skills-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Our Skills</h2>
+            <div class="row">
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="skill-item">
+                        <div class="circular-progress" style="--progress: 85%">
+                            <span class="progress-value">85%</span>
+                        </div>
+                        <h4 class="skill-name">Web Design</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="skill-item">
+                        <div class="circular-progress" style="--progress: 90%">
+                            <span class="progress-value">90%</span>
+                        </div>
+                        <h4 class="skill-name">WordPress</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="skill-item">
+                        <div class="circular-progress" style="--progress: 75%">
+                            <span class="progress-value">75%</span>
+                        </div>
+                        <h4 class="skill-name">UI Design</h4>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="skill-item">
+                        <div class="circular-progress" style="--progress: 95%">
+                            <span class="progress-value">95%</span>
+                        </div>
+                        <h4 class="skill-name">Web Development</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Gallery Section -->
+    <section class="gallery-section py-5">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Our Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="./img/goo.jpg" alt="Gallery 1" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="./img/1755705730675 - Copy.jpg" alt="Gallery 2" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="./img/1755705762966.jpg" alt="Gallery 3" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="./img/1755705787478 - Copy.jpg" alt="Gallery 4" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="./img/mm.jpg" alt="Gallery 5" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="600">
+                    <img src="./img/1755705739817 - Copy.jpg" alt="Gallery 6" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="700">
+                    <img src="./img/1755690325668.jpg" alt="Gallery 7" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="800">
+                    <img src="./img/mmm.jpg" alt="Gallery 8" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title"></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Progress Section -->
+    <section class="work-progress">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <img src="./img/goo.jpg" alt="Work Progress" class="progress-img">
+                    <div class="progress-content mt-4">
+                        <h2>Our Work in Progress</h2>
+                        <p>At GoodiSoft, we're constantly pushing the boundaries of technology. Our team is currently working on 15+ innovative projects including AI-powered solutions, blockchain applications, and next-generation web platforms. We believe in continuous improvement and innovation to deliver the best solutions to our clients.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="tech-reasons">
+                        <h3>Why Technology Solutions?</h3>
+                        <div class="reason-item">
+                            <div class="reason-icon"><i class="fas fa-chart-line"></i></div>
+                            <div>
+                                <h4>Business Growth</h4>
+                                <p>Technology solutions help businesses scale efficiently and reach new markets.</p>
+                            </div>
+                        </div>
+                        <div class="reason-item">
+                            <div class="reason-icon"><i class="fas fa-user-clock"></i></div>
+                            <div>
+                                <h4>Improved Efficiency</h4>
+                                <p>Automate processes and reduce manual work with customized software solutions.</p>
+                            </div>
+                        </div>
+                        <div class="reason-item">
+                            <div class="reason-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div>
+                                <h4>Enhanced Security</h4>
+                                <p>Protect your data and systems with robust security measures and protocols.</p>
+                            </div>
+                        </div>
+                        <div class="reason-item">
+                            <div class="reason-icon"><i class="fas fa-rocket"></i></div>
+                            <div>
+                                <h4>Competitive Advantage</h4>
+                                <p>Stay ahead of competitors with innovative technology solutions tailored to your needs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-info-section">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Get In Touch</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3>Our Location</h3>
+                        <p>3 Gunning Road<br>Abakaliki, Ebonyi State<br>Nigeria</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-phone"></i></div>
+                        <h3>Call Us</h3>
+                        <p class="fab fa-facebook-f"> @ Goodnews Etim<br><br> +234 806 584 5092 <br><br/p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <h3>Email Us</h3>
+                        <p>goodisoft.tech@gmail.com<br>https://www.goodisoft.com<br> </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Our Location</h2>
+            <div class="map-container" data-aos="zoom-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63821.12944297723!2d36.75536994306641!3d-1.292065935835888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1a6bf7445dc1%3A0x940b62a3c8efde4c!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2sus!4v1651238276895!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Form Section -->
+    <section class="contact-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Send Us a Message</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form" data-aos="zoom-in">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Course">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Institution">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4">
+                                <button type="submit" class="submit-btn">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h3 class="footer-title">GoodiSoft</h3>
+                    <p>Providing innovative IT solutions and training to help businesses and individuals thrive in the digital world.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/Goodisoft" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./About us.html">About</a></li>
+                        <li><a href="./Services.html">Services</a></li>
+                        <li><a href="./Contact.html">Contacts</a></li>
+                        <li><a href="./Gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Designing</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">SEO</a></li>
+                        <li><a href="#">Hosting</a></li>
+                        <li><a href="#">Network Cabling</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h3 class="footer-title">Newsletter</h3>
+                    <p>Subscribe to our newsletter to get updates on our latest offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your Email">
+                        <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025, GoodiSoft IT Solutions. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+        duration: 1000,
+        once: true,
+        easing: 'ease-in-out'
+    });
+
+    // Make all navbar links go to their pages
+    document.querySelectorAll('a.nav-link, a.hero-btn').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault(); // stop default "#" action if used
+            const targetPage = this.getAttribute('href');
+            if (targetPage && targetPage !== "#") {
+                window.location.href = targetPage; // go to that page
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

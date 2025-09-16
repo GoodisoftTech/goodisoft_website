@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoodiSoft Gallery</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Library for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --secondary-blue: #0d47a1;
+            --light-blue: #e8f0fe;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #5f6368;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            color: #333;
+            overflow-x: hidden;
+            background-color: #f9fafb;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+        
+        .navbar-brand i {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--primary-blue);
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: black;
+        }
+        
+        .apply-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Gallery Hero Section */
+        .gallery-hero {
+            background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(13, 71, 161, 0.9)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .gallery-hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .gallery-hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        /* Card Grid Styles */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s, box-shadow 0.4s;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-blue);
+            transition: transform 0.5s;
+        }
+        
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+        
+        /* Animation Classes */
+        .slide-left {
+            animation: slideInLeft 0.8s forwards;
+        }
+        
+        .slide-right {
+            animation: slideInRight 0.8s forwards;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.8s forwards;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Carousel Section */
+        .carousel-section {
+            margin-top: 80px;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+        
+        .carousel-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+        }
+        
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+        
+        .carousel-track {
+            display: flex;
+            position: absolute;
+            left: 0;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-card {
+            flex: 0 0 auto;
+            width: 350px;
+            margin: 0 15px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .carousel-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        /* Controls */
+        .carousel-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .control-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .control-btn:hover {
+            background: var(--secondary-blue);
+        }
+        
+        /* Blog Section */
+        .blog-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .blog-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            height: 100%;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .blog-card:hover .blog-img {
+            transform: scale(1.05);
+        }
+        
+        .blog-content {
+            padding: 20px;
+        }
+        
+        .blog-content h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        .blog-content p {
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+        
+        .blog-date {
+            color: var(--dark-gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .blog-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .blog-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Contact Form */
+        .contact-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(26, 115, 232, 0.25);
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: black;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            background-color: white;
+            color: var(--dark-gray);
+        }
+        
+        .newsletter-btn {
+            background-color: var(--secondary-blue);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: #093e8a;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 1200px) {
+            .gallery-hero h1 {
+                font-size: 42px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .gallery-hero h1 {
+                font-size: 36px;
+            }
+            
+            .gallery-hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .carousel-card {
+                width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-hero {
+                padding: 60px 0;
+            }
+            
+            .gallery-hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .card-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .carousel-card {
+                width: 280px;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .gallery-hero h1 {
+                font-size: 28px;
+            }
+            
+            .gallery-hero p {
+                font-size: 16px;
+                padding: 0 15px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .carousel-card {
+                width: 250px;
+            }
+            
+            .carousel-container {
+                height: 250px;
+            }
+            
+            .carousel-img {
+                height: 250px;
+            }
+            
+            .control-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-btn {
+                border-radius: 30px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="icon"><img src="./img/mmm.jpg" alt="" width="50px"></i> GoodiSoft
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./About us.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Contact.html">Contacts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./Gallery.html">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Learning.html">Learning</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn apply-btn" href="./Apply IT.html">Apply for IT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1 data-aos="fade-down">GoodiSoft Gallery</h1>
+            <p data-aos="fade-up">Explore our innovative projects, creative solutions, and the amazing work we've done for our clients. Each project tells a story of collaboration, innovation, and excellence.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section with 6 Cards -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Goodisoft Gallery</h2>
+            
+            <div class="card-grid">
+                <!-- Cards with different animations -->
+                <div class="card slide-left" data-aos="fade-right">
+                    <img src="./img/1755690325668.jpg" alt="Project 1" class="card-img">
+                </div>
+
+                <div class="card zoom-in" data-aos="zoom-in">
+                    <img src="./img/1755705723285.jpg" alt="Project 2" class="card-img">
+                </div>
+
+                <div class="card slide-right" data-aos="fade-left">
+                    <img src="./img/1755705730675 - Copy.jpg" alt="Project 3" class="card-img">
+                </div>
+
+                <div class="card slide-left" data-aos="fade-right">
+                    <img src="./img/m.jpg" alt="Project 4" class="card-img">
+                </div>
+
+                <div class="card zoom-in" data-aos="zoom-in">
+                    <img src="./img/1755705762966.jpg" alt="Project 5" class="card-img">
+                </div>
+
+                <div class="card slide-right" data-aos="fade-left">
+                    <img src="./img/1755779923566.jpg" alt="Project 6" class="card-img">
+                </div>
+                 <div class="card slide-right" data-aos="fade-left">
+                    <img src="./img/1755779818960.jpg" alt="Project 6" class="card-img">
+                </div> <div class="card slide-right" data-aos="fade-left">
+                    <img src="./img/f.jpg" alt="Project 6" class="card-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <div class="container">
+            <h2 class="carousel-title" data-aos="fade-up">See More</h2>
+            <div class="carousel-container" data-aos="zoom-in">
+                <div class="carousel-track">
+                    <!-- Carousel cards -->
+                    <div class="carousel-card">
+                        <img src="./img/goo.jpg" alt="Portrait" class="carousel-img">
+                    </div>
+                    <div class="carousel-card">
+                        <img src="./img/1755705762966.jpg" alt="Portrait" class="carousel-img">
+                    </div>
+                    <div class="carousel-card">
+                        <img src="./img/1755705739817 - Copy.jpg" alt="Portrait" class="carousel-img">
+                    </div>
+                    <div class="carousel-card">
+                        <img src="./img/mm.jpg" alt="Portrait" class="carousel-img">
+                    </div>
+                    <div class="carousel-card">
+                        <img src="./img/1755705787478 - Copy.jpg" alt="Portrait" class="carousel-img">
+                    </div>
+                    <div class="carousel-card">
+                        <img src="./img/1755690325668.jpg" alt="Portrait" class="carousel-img">
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="control-btn" id="prev-btn"><i class="fas fa-chevron-left"></i> Previous</button>
+                <button class="control-btn" id="next-btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Latest Blogs</h2>
+            
+            <div class="row">
+                <!-- Blog 1 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-right">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Web Development Trends" class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-date">June 15, 2025</div>
+                            <h3>Web Development Trends 2025</h3>
+                            <p>Explore the latest trends in web development that are shaping the future of digital experiences.</p>
+                            <button class="blog-btn">Read More</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog 2 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Mobile App Security" class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-date">May 28, 2025</div>
+                            <h3>Mobile App Security Best Practices</h3>
+                            <p>Learn how to secure your mobile applications against the latest threats and vulnerabilities.</p>
+                            <button class="blog-btn">Read More</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog 3 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-left">
+                    <div class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="UI/UX Design" class="blog-img">
+                        <div class="blog-content">
+                            <div class="blog-date">April 12, 2025</div>
+                            <h3>UI/UX Design Principles</h3>
+                            <p>Discover the fundamental principles that create intuitive and engaging user experiences.</p>
+                            <button class="blog-btn">Read More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="text-center section-title" data-aos="fade-up">Send Us a Message</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form" data-aos="zoom-in">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Course">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Institution">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4">
+                                <button type="submit" class="submit-btn">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h3 class="footer-title">GoodiSoft</h3>
+                    <p>Providing innovative IT solutions and training to help businesses and individuals thrive in the digital world.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/Goodisoft" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./About us.html">About</a></li>
+                        <li><a href="./Services.html">Services</a></li>
+                        <li><a href="./Contact.html">Contacts</a></li>
+                        <li><a href="./Gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Designing</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">SEO</a></li>
+                        <li><a href="#">Hosting</a></li>
+                        <li><a href="#">Network Cabling</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h3 class="footer-title">Newsletter</h3>
+                    <p>Subscribe to our newsletter to get updates on our latest offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your Email">
+                        <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025, GoodiSoft IT Solutions. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-in-out'
+        });
+
+        // Card animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            // Set initial state and add animation delays
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Trigger animations when elements are in viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const animationType = entry.target.classList.contains('slide-left') ? 'slide-left' : 
+                                            entry.target.classList.contains('slide-right') ? 'slide-right' : 'zoom-in';
+                        entry.target.style.animation = `${animationType} 0.8s forwards`;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Carousel functionality
+            const track = document.querySelector('.carousel-track');
+            const cardsContainer = document.querySelector('.carousel-container');
+            const cardsItem = document.querySelectorAll('.carousel-card');
+            const nextButton = document.getElementById('next-btn');
+            const prevButton = document.getElementById('prev-btn');
+            
+            let cardWidth = cardsItem[0].offsetWidth + 30; // width + margin
+            let currentPosition = 0;
+            let autoScrollInterval;
+            
+            // Update card width on resize
+            window.addEventListener('resize', () => {
+                cardWidth = cardsItem[0].offsetWidth + 30;
+                updateCarousel();
+            });
+            
+            // Set up the auto-scroll
+            function startAutoScroll() {
+                autoScrollInterval = setInterval(() => {
+                    moveToNextCard();
+                }, 3000);
+            }
+            
+            // Stop auto-scroll when user interacts with carousel
+            function stopAutoScroll() {
+                clearInterval(autoScrollInterval);
+            }
+            
+            function moveToNextCard() {
+                if (currentPosition < cardsItem.length - 1) {
+                    currentPosition++;
+                } else {
+                    currentPosition = 0;
+                }
+                updateCarousel();
+            }
+            
+            function moveToPrevCard() {
+                if (currentPosition > 0) {
+                    currentPosition--;
+                } else {
+                    currentPosition = cardsItem.length - 1;
+                }
+                updateCarousel();
+            }
+            
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentPosition * cardWidth}px)`;
+            }
+            
+            // Event listeners for buttons
+            nextButton.addEventListener('click', () => {
+                moveToNextCard();
+                stopAutoScroll();
+            });
+            
+            prevButton.addEventListener('click', () => {
+                moveToPrevCard();
+                stopAutoScroll();
+            });
+            
+            // Pause auto-scroll when user hovers over carousel
+            cardsContainer.addEventListener('mouseenter', stopAutoScroll);
+            cardsContainer.addEventListener('mouseleave', startAutoScroll);
+            
+            // Start auto-scroll initially
+            startAutoScroll();
+            
+            // Make all navbar links functional
+            document.querySelectorAll('a.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('href');
+                    if (targetPage && targetPage !== "#") {
+                        window.location.href = targetPage;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
