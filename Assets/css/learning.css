@@ -1,0 +1,254 @@
+.navbar{
+   background: linear-gradient(135deg, #1a3a75, #274b8f);
+    z-index: 1000;
+    width: 100%;
+    position: fixed;
+    padding: 10px;
+    top: 0;
+    left: 0;
+}
+.navbar-brand span{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif !important;
+    font-size: large;
+    font-weight: bolder;
+    color: #fff;
+    font: 35px !important;
+    font-style: italic;
+}
+.navbar-nav .nav-link{
+    font-size: 15px;
+    text-transform: uppercase;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-weight:lighter;
+    font-style: italic;
+    color: #fff;
+}
+.navbar-nav .nav-link:hover {
+color: #7740d6  !important;
+}
+.btn{
+    background: #5302DB !important;
+    color: #fff !important;
+    font-size: 12px !important;
+}
+.btn:hover{
+    background:#7740d6 !important;
+}
+.navbar-toggler{
+    color:#5302DB !important ;
+    border: 1px solid #5302DB !important;
+}
+.nvabar-toggler-icon{
+    color: #5302DB !important;
+}
+
+/* hero section */
+.hero{
+    min-height: 450px;
+    background: url('../image/heroimage.tech.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+.hero::after{
+    background-color: rgba(0, 0, 0, 0.4) !important;
+}
+.inner-hero{
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center;
+    
+}
+.inner-hero h1{
+    font-style: italic;
+    font-family: 'Times New Roman', Times, serif;
+    font-size:50px;
+    color: #000 !important;
+    font-weight: bolder;
+    position: absolute;
+    top:50%;
+    left: 5%;
+    transform: translateY(-50);
+}
+
+/* service section */
+.sidebar {
+      background: #f8f9fa;
+      min-height: 10vh;
+      padding: 20px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+    .sidebar a.active {
+      background: #0d6efd;
+      color: #fff;
+    }
+    .sidebar a:hover {
+      background: #e9ecef;
+    }
+     
+    
+    /*  our services*/
+    .sidebar {
+      background: #f8f9fa;
+      min-height: 10vh;
+      padding: 20px;
+      border: 1px red;
+    }
+    .sidebar a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+    .sidebar a.active {
+      background: #0d6efd;
+      color: #fff;
+    }
+    .sidebar a:hover {
+      background: #e9ecef;
+    }
+
+
+    .main-content h2 {
+      border-bottom: 2px solid #0d6efd;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .main-content img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 15px; 
+    }
+           
+      
+ /* Base Course Card */
+    .course-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+    }
+    .course-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .course-body {
+      padding: 15px;
+    }
+    .course-title {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      min-height: 45px;
+    }
+    .course-rating {
+      color: #f4b400;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+    .course-price {
+      font-weight: bold;
+      font-size: 1rem;
+      color: #111;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 0.9rem;
+      margin-left: 5px;
+    }
+
+    /* Hover Effect: Expand Card */
+    .course-card:hover {
+      transform: scale(1.15);   /* make it bigger */
+      z-index: 5;              /* bring it above neighbors */
+      box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    }
+
+    /* Extra Hover Content */
+    .hover-extra {
+      display: none;
+      font-size: 0.9rem;
+      color: #444;
+      margin-top: 10px;
+    }
+    .course-card:hover .hover-extra {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+
+     /* footer section */
+    .footer-section {
+     background: linear-gradient(135deg,  #1a3a75, #274b8f); 
+    background-size: cover;
+    position: relative;
+  }
+
+  .footer-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:no-repeat center;
+    background-size: cover;
+    opacity: 0.08; /* faint overlay */
+    z-index: 0;
+  }
+
+  .footer-section * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Floating Social & WhatsApp */
+    .social-floating {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+    }
+    .social-icon, .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 22px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .social-icon:hover, .whatsapp-btn:hover {
+      transform: scale(1.15);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .tiktok { background: #000; }
+    .youtube { background: #FF0000; }
+    .twitter { background: #000; } /* X is black */
+    .facebook { background: #1877F2; }
+    .whatsapp-btn { background: #25D366;}

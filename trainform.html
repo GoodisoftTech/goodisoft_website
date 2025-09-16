@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./Assets/css/train.css">
+  <title>Apply For A Course</title>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Select Your Course</h2>
+  
+  <form>
+    <!-- Personal Info -->
+    <div class="form-group">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required>
+    </div>
+
+    <!-- Training Modules -->
+    <div class="form-group">
+      <label>Select Training Modules</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="modules" value="AI"> Frontend Web Development</label>
+        <label><input type="checkbox" name="modules" value="Web">Backend Web Development</label>
+        <label><input type="checkbox" name="modules" value="Mobile"> Mobile App Development</label>
+        <label><input type="checkbox" name="modules" value="Data"> Data Science</label>
+        <label><input type="checkbox" name="modules" value="Cloud"> Cloud Computing</label>
+        <label><input type="checkbox" name="modules" value="Cyber"> Cybersecurity</label>
+        <label><input type="checkbox" name="modules" value="Blockchain"> Blockchain Programming</label>
+        <label><input type="checkbox" name="modules" value="UIUX"> Data Analysis</label>
+        <label><input type="checkbox" name="modules" value="ML"> Machine Learning</label>
+      </div>
+    </div>
+
+    <!-- Message -->
+    <div class="form-group">
+      <label for="message">Additional Information</label>
+      <textarea id="message" name="message"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="submit-btn">Submit Application</button>
+  </form>
+</div>
+
+</body>
+</html>
