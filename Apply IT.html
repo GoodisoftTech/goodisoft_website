@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoodiSoft Apply IT</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Library for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --secondary-blue: #0d47a1;
+            --light-blue: #e8f0fe;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #5f6368;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+        
+        .navbar-brand i {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--primary-blue);
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: black;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        
+        .dropdown-item {
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+        
+        .apply-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Carousel Styles */
+        .carousel-item {
+            height: 600px;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .carousel-caption {
+            bottom: 180px;
+            text-align: left;
+            max-width: 600px;
+        }
+        
+        .carousel-caption h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .carousel-caption p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .hero-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Section Titles */
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        /* Service Cards */
+        .service-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            height: 100%;
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .read-more-btn {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .read-more-btn:hover {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        /* Portfolio Section */
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 115, 232, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-title {
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        /* Testimonial Cards */
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            transition: all 0.4s;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .client-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .client-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .client-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .client-position {
+            color: var(--primary-blue);
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+        
+        /* Skills Section */
+        .skill-item {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .circular-progress {
+            position: relative;
+            height: 150px;
+            width: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-blue) var(--progress), var(--light-blue) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .circular-progress::before {
+            content: "";
+            position: absolute;
+            height: 130px;
+            width: 130px;
+            border-radius: 50%;
+            background-color: white;
+        }
+        
+        .progress-value {
+            position: relative;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .skill-name {
+            font-weight: 600;
+            color: #333;
+            margin-top: 10px;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(26, 115, 232, 0.25);
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a1a2e;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #b3b3b3;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-blue);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b3b3b3;
+        }
+        
+        /* Enhanced Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 115, 232, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* Work Progress Section */
+        .work-progress {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .progress-img {
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+        }
+        
+        .progress-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .progress-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .tech-reasons {
+            background-color: white;
+            color: var(--primary-blue);
+            padding: 40px;
+            border-radius: 15px;
+        }
+        
+        .tech-reasons h3 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .reason-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .reason-icon {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        /* Contact Info Section */
+        .contact-info-section {
+            padding: 80px 0;
+        }
+        
+        .info-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .info-card p {
+            color: var(--dark-gray);
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 0 0 80px;
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            height: 450px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .carousel-caption {
+                bottom: 100px;
+            }
+            
+            .carousel-caption h2 {
+                font-size: 36px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 500px;
+            }
+            
+            .carousel-caption {
+                bottom: 60px;
+            }
+            
+            .carousel-caption h2 {
+                font-size: 28px;
+            }
+            
+            .carousel-caption p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+         
+        :root {
+            --primary-blue: #1a73e8;
+            --secondary-blue: #0d47a1;
+            --light-blue: #e8f0fe;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-gray: #5f6368;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            background-color: #f9fafb;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+        
+        .navbar-brand i {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #333;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* Hero Section */
+        .training-hero {
+            background: linear-gradient(rgba(26, 115, 232, 0.9), rgba(13, 71, 161, 0.9)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .training-hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .training-hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        /* About Training Section */
+        .about-training {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--primary-blue);
+            position: relative;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        .reliability-card {
+            background-color: var(--light-blue);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .reliability-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        /* Courses Section */
+        .courses-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .courses-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .course-card {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            text-align: center;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .course-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .course-card p {
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+        }
+        
+        .course-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .course-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        /* Registration Form Section */
+        .registration-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .registration-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: var(--dark-gray);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(26, 115, 232, 0.25);
+        }
+        
+        .form-select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-3px);
+        }
+        
+    
+         /* Footer */
+        footer {
+            background-color:var(--primary-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: black;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: white;
+            transform: translateY(-3px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            background-color: white;
+            color: white;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .training-hero h1 {
+                font-size: 36px;
+            }
+            
+            .training-hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .training-hero {
+                padding: 60px 0;
+            }
+            
+            .training-hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .courses-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .registration-form {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .training-hero h1 {
+                font-size: 28px;
+            }
+            
+            .training-hero p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="icon"> <img src="./img/mmm.jpg" alt=" " width="50px"></i> GoodiSoft
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./About us.html">About</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="./Services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Contact.html">Contacts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Gallery.html">Gallery</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="./Learning.html">Learning</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn apply-btn" href="./Apply IT.html">Apply for IT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- Training Hero Section -->
+    <section class="training-hero">
+        <div class="container">
+            <h1>Excel in IT with GoodiSoft Training</h1>
+            <p>Join thousands of students who have transformed their careers through our comprehensive IT training programs</p>
+        </div>
+    </section>
+
+    <!-- About Training Section -->
+    <section class="about-training">
+        <div class="container">
+            <h2 class="section-title text-center">Why Choose GoodiSoft for IT Training?</h2>
+            
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="reliability-card">
+                        <div class="text-center">
+                            <i class="fas fa-graduation-cap reliability-icon"></i>
+                        </div>
+                        <h3 class="text-center mb-4">Excellence in IT Education</h3>
+                        <p>GoodiSoft has established itself as a premier institution for IT training, offering students a comprehensive learning experience that combines theoretical knowledge with practical application. Our training programs are designed by industry experts to ensure that students gain the most relevant and up-to-date skills in the rapidly evolving field of information technology.</p>
+                        
+                        <p>We pride ourselves on our commitment to student success. Our instructors are not only qualified professionals but also passionate educators who are dedicated to helping each student reach their full potential. With small class sizes, personalized attention, and hands-on projects, we create an environment where students can thrive and develop the confidence to excel in their IT careers.</p>
+                        
+                        <p>Our state-of-the-art facilities provide students with access to the latest technologies and tools, ensuring that they are well-prepared for the demands of the modern workplace. From software development to network administration, cybersecurity to data science, our curriculum covers the full spectrum of IT disciplines.</p>
+                        
+                        <p>At GoodiSoft, we don't just train students for jobs; we prepare them for careers. Our placement assistance program has helped hundreds of graduates secure positions at leading tech companies, and our alumni network provides ongoing support and networking opportunities long after graduation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-header">
+                <h2 class="section-title">Explore 5,500+ Free Courses</h2>
+                <p class="lead">Discover our wide range of IT courses designed to kickstart your career in technology</p>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- Row 1 -->
+                <div class="course-card">
+                    <i class="fas fa-code course-icon"></i>
+                    <h3>Web Development</h3>
+                    <p>Learn HTML, CSS, JavaScript and modern frameworks to build responsive websites</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-mobile-alt course-icon"></i>
+                    <h3>Mobile App Development</h3>
+                    <p>Create iOS and Android applications using the latest tools and technologies</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-database course-icon"></i>
+                    <h3>Database Management</h3>
+                    <p>Master SQL, NoSQL and database design principles for efficient data management</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-shield-alt course-icon"></i>
+                    <h3>Cybersecurity</h3>
+                    <p>Protect systems and networks from digital attacks and security breaches</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-chart-line course-icon"></i>
+                    <h3>Data Science</h3>
+                    <p>Analyze and interpret complex data to help organizations make better decisions</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="course-card">
+                    <i class="fas fa-cloud course-icon"></i>
+                    <h3>Cloud Computing</h3>
+                    <p>Learn AWS, Azure and Google Cloud platforms for scalable solutions</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-network-wired course-icon"></i>
+                    <h3>Networking</h3>
+                    <p>Understand network infrastructure, protocols, and security measures</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-robot course-icon"></i>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Explore artificial intelligence algorithms and machine learning models</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-paint-brush course-icon"></i>
+                    <h3>UI/UX Design</h3>
+                    <p>Create intuitive and visually appealing user interfaces and experiences</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+                
+                <div class="course-card">
+                    <i class="fas fa-server course-icon"></i>
+                    <h3>System Administration</h3>
+                    <p>Manage and maintain computer systems and servers for organizations</p>
+                    <button class="course-btn">Explore</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="registration-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="registration-form">
+                        <div class="form-header">
+                            <h2>IT Course Registration</h2>
+                            <p>Fill out the form carefully for registration</p>
+                        </div>
+                        
+                        <form>
+                            <!-- Student Name -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Student Name</h5>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" class="form-control" placeholder="Enter first name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="form-label">Middle Name</label>
+                                        <input type="text" class="form-control" placeholder="Enter middle name">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" placeholder="Enter last name" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Birth Date and Gender -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Birth Date</h5>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="form-label">Month</label>
+                                        <select class="form-select" required>
+                                            <option value="" selected disabled>Select month</option>
+                                            <option>January</option>
+                                            <option>February</option>
+                                            <option>March</option>
+                                            <option>April</option>
+                                            <option>May</option>
+                                            <option>June</option>
+                                            <option>July</option>
+                                            <option>August</option>
+                                            <option>September</option>
+                                            <option>October</option>
+                                            <option>November</option>
+                                            <option>December</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="form-label">Day</label>
+                                        <input type="number" class="form-control" min="1" max="31" placeholder="Day" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="form-label">Year</label>
+                                        <input type="number" class="form-control" min="1900" max="2023" placeholder="Year" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Gender -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Gender</h5>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <select class="form-select" required>
+                                            <option value="" selected disabled>Select gender</option>
+                                            <option>Female</option>
+                                            <option>Male</option>
+                                            <option>Other</option>
+                                            <option>Prefer not to say</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Address Information -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Address Information</h5>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" class="form-control" placeholder="Enter your address" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label">State</label>
+                                        <input type="text" class="form-control" placeholder="Enter your state" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label">City/Nationality</label>
+                                        <input type="text" class="form-control" placeholder="Enter your city or nationality" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Information -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Contact Information</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Student Email</label>
+                                        <input type="email" class="form-control" placeholder="Enter your email" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Student Phone Number</label>
+                                        <input type="tel" class="form-control" placeholder="Enter your phone number" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Course Selection -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Course Selection</h5>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="form-label">Course or IT Program</label>
+                                        <select class="form-select" required>
+                                            <option value="" selected disabled>Select a course</option>
+                                            <option>Web Development</option>
+                                            <option>Mobile App Development</option>
+                                            <option>Database Management</option>
+                                            <option>Cybersecurity</option>
+                                            <option>Data Science</option>
+                                            <option>Cloud Computing</option>
+                                            <option>Networking</option>
+                                            <option>AI & Machine Learning</option>
+                                            <option>UI/UX Design</option>
+                                            <option>System Administration</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Comments -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Additional Information</h5>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="form-label">Additional Comments</label>
+                                        <textarea class="form-control" rows="4" placeholder="Enter any additional comments or questions"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" class="submit-btn">Submit Registration</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+      <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h3 class="footer-title">GoodiSoft</h3>
+                    <p>Providing innovative IT solutions and training to help businesses and individuals thrive in the digital world.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/Goodisoft" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-5 mb-md-0">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./About us.html">About</a></li>
+                        <li><a href="./Services.html">Services</a></li>
+                        <li><a href="./Contact.html">Contacts</a></li>
+                        <li><a href="./Gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-5 mb-md-0">
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Designing</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">SEO</a></li>
+                        <li><a href="#">Hosting</a></li>
+                        <li><a href="#">Network Cabling</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h3 class="footer-title">Newsletter</h3>
+                    <p>Subscribe to our newsletter to get updates on our latest offers.</p>
+                    <div class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your Email">
+                        <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025, GoodiSoft IT Solutions. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+     <script>
+    // Initialize AOS
+    AOS.init({
+        duration: 1000,
+        once: true,
+        easing: 'ease-in-out'
+    });
+
+    // Make all navbar links go to their pages
+    document.querySelectorAll('a.nav-link, a.hero-btn').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault(); // stop default "#" action if used
+            const targetPage = this.getAttribute('href');
+            if (targetPage && targetPage !== "#") {
+                window.location.href = targetPage; // go to that page
+            }
+        });
+    });
+</script>
+</body>
+</html>
