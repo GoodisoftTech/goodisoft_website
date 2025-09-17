@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for IT - GoodiSoft Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-blue: #1e40af;
+            --light-blue: #dbeafe;
+            --accent-blue: #3b82f6;
+            --dark-blue: #1e3a8a;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --light-gray: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+
+        .underline {
+            height: 4px;
+            width: 80px;
+            background: var(--primary-blue);
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-blue);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--primary-blue);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--white);
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--light-blue);
+        }
+
+        .contact-btn {
+            background: var(--white);
+            color: var(--primary-blue) !important;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .contact-btn:hover {
+            background: var(--light-blue);
+            color: var(--primary-blue) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Apply Hero Section */
+        .apply-hero {
+            padding: 160px 0 80px;
+            background: var(--white);
+            position: relative;
+        }
+
+        .apply-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .apply-hero-content h1 {
+            font-size: 3rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .apply-hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        /* Application Form Section */
+        .application-form {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .form-container {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section-title {
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .form-group {
+            flex: 1 0 300px;
+            margin: 0 15px 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .form-check-input {
+            margin-right: 10px;
+        }
+
+        .form-check-label {
+            color: var(--text-dark);
+        }
+
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Application Process Section */
+        .application-process {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            padding: 30px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-blue);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo p {
+            margin-top: 20px;
+            color: var(--light-blue);
+        }
+
+        .footer-links h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-newsletter p {
+            color: var(--light-blue);
+            margin-bottom: 20px;
+        }
+
+        .footer-newsletter form {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .footer-newsletter input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-family: inherit;
+        }
+
+        .footer-newsletter button {
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .footer-newsletter button:hover {
+            background: var(--accent-blue);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .footer-legal a {
+            color: var(--light-blue);
+            margin-left: 20px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--white);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .process-step {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                background: var(--primary-blue);
+                width: 100%;
+                flex-direction: column;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                transition: left 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-link {
+                display: block;
+                padding: 15px 20px;
+            }
+            
+            .apply-hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .footer-legal {
+                justify-content: center;
+                margin-top: 10px;
+            }
+            
+            .footer-legal a {
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .apply-hero {
+                padding: 130px 0 60px;
+            }
+            
+            .apply-hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .apply-hero-content p {
+                font-size: 1rem;
+            }
+            
+            .application-form, .application-process {
+                padding: 60px 0;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .logo-img {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .form-group {
+                flex: 1 0 100%;
+            }
+            
+            .footer-newsletter form {
+                flex-direction: column;
+            }
+            
+            .footer-newsletter input {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            .footer-newsletter button {
+                border-radius: 5px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo-container">
+                <img src="./img/goodylogo.jpg" alt="GoodiSoft Logo" class="logo-img" style="border-radius: 100%;">
+                <span class="logo-text">GoodiSoft</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="./goodi.html" class="nav-link">Home</a></li>
+                <li><a href="./about.html" class="nav-link">About Us</a></li>
+                <li><a href="./services.html" class="nav-link">Services</a></li>
+                <li><a href="./freecourse.html" class="nav-link">Free Courses</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="IT.html" class="nav-link contact-btn">Apply for IT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Apply Hero Section -->
+    <section class="apply-hero">
+        <div class="container">
+            <div class="apply-hero-content">
+                <h1>Apply for IT Program</h1>
+                <p>Take the first step towards a rewarding career in technology. Our comprehensive IT program is designed to equip you with the skills needed in today's digital world.</p>
+                <a href="#application-form" class="btn">Start Your Application</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form Section -->
+    <section class="application-form" id="application-form">
+        <div class="container">
+            <div class="section-title">
+                <h2>Application Form</h2>
+                <div class="underline"></div>
+                <p>Fill out the form below to apply for our IT program</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="it-application-form">
+                    <!-- Personal Information Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName" class="form-label">Full Name *</label>
+                                <input type="text" id="fullName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob" class="form-label">Date of Birth *</label>
+                                <input type="date" id="dob" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="address" class="form-label">Address *</label>
+                                <input type="text" id="address" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="city" class="form-label">City *</label>
+                                <input type="text" id="city" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="education" class="form-label">Highest Education *</label>
+                                <select id="education" class="form-control" required>
+                                    <option value="">Select your education level</option>
+                                    <option value="highschool">High School</option>
+                                    <option value="diploma">Diploma</option>
+                                    <option value="bachelor">Bachelor's Degree</option>
+                                    <option value="master">Master's Degree</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="resume" class="form-label">Upload Resume/CV *</label>
+                                <input type="file" id="resume" class="form-control" accept=".pdf,.doc,.docx" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Program Selection Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Program Selection</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="program" class="form-label">Select Program *</label>
+                                <select id="program" class="form-control" required>
+                                    <option value="">Select a program</option>
+                                    <option value="webdev">Full Stack Web Development</option>
+                                    <option value="mobile">Mobile App Development</option>
+                                    <option value="data">Data Science & Analytics</option>
+                                    <option value="cyber">Cyber Security</option>
+                                    <option value="cloud">Cloud Computing</option>
+                                    <option value="ai">AI & Machine Learning</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="startDate" class="form-label">Preferred Start Date *</label>
+                                <input type="date" id="startDate" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Schedule Preference *</label>
+                                <div class="form-check">
+                                    <input type="radio" id="fullTime" name="schedule" value="fulltime" class="form-check-input" required>
+                                    <label for="fullTime" class="form-check-label">Full Time (Weekdays)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="radio" id="partTime" name="schedule" value="parttime" class="form-check-input">
+                                    <label for="partTime" class="form-check-label">Part Time (Evenings)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="radio" id="weekend" name="schedule" value="weekend" class="form-check-input">
+                                    <label for="weekend" class="form-check-label">Weekend</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">How did you hear about us? *</label>
+                                <div class="form-check">
+                                    <input type="radio" id="friend" name="referral" value="friend" class="form-check-input" required>
+                                    <label for="friend" class="form-check-label">Friend/Colleague</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="radio" id="social" name="referral" value="social" class="form-check-input">
+                                    <label for="social" class="form-check-label">Social Media</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="radio" id="search" name="referral" value="search" class="form-check-input">
+                                    <label for="search" class="form-check-label">Search Engine</label>
+                                </div>
+                                <div class="form-check">
+                                    <input type="radio" id="other" name="referral" value="other" class="form-check-input">
+                                    <label for="other" class="form-check-label">Other</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Background & Experience Section -->
+                    <div class="form-section">
+                        <h3 class="form-section-title">Background & Experience</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="experience" class="form-label">IT Experience Level *</label>
+                                <select id="experience" class="form-control" required>
+                                    <option value="">Select your experience level</option>
+                                    <option value="none">No experience</option>
+                                    <option value="beginner">Beginner (less than 1 year)</option>
+                                    <option value="intermediate">Intermediate (1-3 years)</option>
+                                    <option value="advanced">Advanced (3+ years)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="skills" class="form-label">Current Technical Skills</label>
+                                <input type="text" id="skills" class="form-control" placeholder="e.g., HTML, Python, JavaScript">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="goals" class="form-label">Career Goals *</label>
+                                <textarea id="goals" class="form-control" placeholder="Describe your career goals and how this program will help you achieve them" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="questions" class="form-label">Questions or Comments</label>
+                                <textarea id="questions" class="form-control" placeholder="Any questions or additional information you'd like to share"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Agreement Section -->
+                    <div class="form-section">
+                        <div class="form-check">
+                            <input type="checkbox" id="agreeTerms" class="form-check-input" required>
+                            <label for="agreeTerms" class="form-check-label">I agree to the terms and conditions *</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="agreePrivacy" class="form-check-input" required>
+                            <label for="agreePrivacy" class="form-check-label">I have read and agree to the privacy policy *</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="btn">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Process Section -->
+    <section class="application-process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Application Process</h2>
+                <div class="underline"></div>
+                <p>Here's what to expect after you submit your application</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Submit Application</h3>
+                    <p>Complete and submit the online application form with your details.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Application Review</h3>
+                    <p>Our admissions team will review your application within 3-5 business days.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Interview</h3>
+                    <p>If selected, you'll be invited for an interview (in-person or virtual).</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Admission Decision</h3>
+                    <p>You'll receive an admission decision within a week after your interview.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#" class="logo-container">
+                        <img src="./img/goodilogo.jpg" alt="GoodiSoft Logo" class="logo-img">
+                        <span class="logo-text">GoodiSoft</span>
+                    </a>
+                    <p>Empowering the next generation of developers through quality education.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="./goodi.html">Home</a></li>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="./services.html">Services</a></li>
+                        <li><a href="./freecourse.html">Free Courses</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Courses</h3>
+                    <ul>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Mobile Development</a></li>
+                        <li><a href="#">Data Science</a></li>
+                        <li><a href="#">Cyber Security</a></li>
+                        <li><a href="#">Cloud Computing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get updates on new courses and offers.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GoodiSoft Technology. All Rights Reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenu.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Form submission handling
+        document.getElementById('it-application-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic form validation
+            const requiredFields = this.querySelectorAll('[required]');
+            let valid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    valid = false;
+                    field.style.borderColor = 'red';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (valid) {
+                // In a real application, you would send the data to a server here
+                alert('Application submitted successfully! We will contact you soon.');
+                this.reset();
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        });
+    </script>
+</body>
+</html>
