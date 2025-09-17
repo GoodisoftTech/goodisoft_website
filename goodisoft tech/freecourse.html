@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Courses - GoodiSoft Technology</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Reset and Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-blue: #2563eb;
+        --secondary-blue: #1e40af;
+        --light-blue: #dbeafe;
+        --accent-blue: #3b82f6;
+        --dark-blue: #1e3a8a;
+        --text-dark: #1f2937;
+        --text-light: #6b7280;
+        --white: #ffffff;
+        --light-gray: #f3f4f6;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--dark-blue);
+        margin-bottom: 15px;
+      }
+
+      .underline {
+        height: 4px;
+        width: 80px;
+        background: var(--primary-blue);
+        margin: 0 auto 20px;
+        border-radius: 2px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: var(--primary-blue);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: var(--secondary-blue);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--primary-blue);
+        color: var(--primary-blue);
+      }
+
+      .btn-outline:hover {
+        background: var(--primary-blue);
+        color: var(--white);
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: var(--primary-blue);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 15px 0;
+      }
+
+      .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .logo-img {
+        width: 45px;
+        height: 45px;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--white);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--white);
+        padding: 10px 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--light-blue);
+      }
+
+      .contact-btn {
+        background: var(--white);
+        color: var(--primary-blue) !important;
+        border-radius: 5px;
+        padding: 10px 20px;
+        font-weight: 600;
+      }
+
+      .contact-btn:hover {
+        background: var(--light-blue);
+        color: var(--primary-blue) !important;
+      }
+
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .bar {
+        width: 25px;
+        height: 3px;
+        background: var(--white);
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+
+      /* Hero Section */
+      .courses-hero {
+        padding: 150px 0 100px;
+        background: linear-gradient(
+            rgba(37, 99, 235, 0.9),
+            rgba(30, 64, 175, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80")
+            center/cover no-repeat;
+        color: var(--white);
+        text-align: center;
+      }
+
+      .courses-hero-content h1 {
+        font-size: 3.2rem;
+        margin-bottom: 20px;
+      }
+
+      .courses-hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Benefits Section */
+      .benefits {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .benefit-card {
+        text-align: center;
+        padding: 30px;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-10px);
+        background: var(--light-blue);
+      }
+
+      .benefit-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--light-blue);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        transition: transform 0.3s ease;
+      }
+
+      .benefit-card:hover .benefit-icon {
+        transform: scale(1.1) rotate(5deg);
+        background: var(--white);
+      }
+
+      .benefit-icon i {
+        font-size: 2.5rem;
+        color: var(--primary-blue);
+      }
+
+      .benefit-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--dark-blue);
+      }
+
+      .benefit-card p {
+        color: var(--text-light);
+      }
+
+      /* Courses Section */
+      .courses {
+        padding: 100px 0;
+        background: var(--light-gray);
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .course-card {
+        background: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .course-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .course-image {
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .course-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .course-card:hover .course-image img {
+        transform: scale(1.1);
+      }
+
+      .course-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--primary-blue);
+        color: var(--white);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .course-content {
+        padding: 20px;
+      }
+
+      .course-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--dark-blue);
+      }
+
+      .course-content p {
+        color: var(--text-light);
+        margin-bottom: 15px;
+      }
+
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        color: var(--text-light);
+      }
+
+      .course-level {
+        display: inline-block;
+        padding: 3px 10px;
+        background: var(--light-blue);
+        color: var(--primary-blue);
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      /* Video Section */
+      .video-section {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .video-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      .video-info {
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .video-info h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: var(--dark-blue);
+      }
+
+      .video-info p {
+        color: var(--text-light);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* Learning Path Section */
+      .learning-path {
+        padding: 100px 0;
+        background: var(--light-gray);
+      }
+
+      .path-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin: 60px 0;
+      }
+
+      .path-steps::before {
+        content: "";
+        position: absolute;
+        top: 40px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--light-blue);
+        z-index: 1;
+      }
+
+      .path-step {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        flex: 1;
+      }
+
+      .step-number {
+        width: 80px;
+        height: 80px;
+        background: var(--primary-blue);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 auto 20px;
+        position: relative;
+      }
+
+      .step-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        color: var(--dark-blue);
+      }
+
+      .step-content p {
+        color: var(--text-light);
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        padding: 100px 0;
+        background: var(--white);
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: var(--light-blue);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .testimonial-text {
+        font-style: italic;
+        margin-bottom: 20px;
+        color: var(--text-dark);
+        position: relative;
+        padding-left: 30px;
+      }
+
+      .testimonial-text::before {
+        font-size: 4rem;
+        color: var(--primary-blue);
+        position: absolute;
+        left: 0;
+        top: -20px;
+        opacity: 0.2;
+        font-family: Georgia, serif;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+      }
+
+      .testimonial-author img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 15px;
+      }
+
+      .author-info h4 {
+        color: var(--dark-blue);
+        margin-bottom: 5px;
+      }
+
+      .author-info p {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* CTA Section */
+      .cta {
+        padding: 100px 0;
+        background: linear-gradient(
+            rgba(37, 99, 235, 0.9),
+            rgba(30, 64, 175, 0.9)
+          ),
+          url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80")
+            center/cover no-repeat;
+        color: var(--white);
+        text-align: center;
+      }
+
+      .cta-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .cta-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .cta-content p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--dark-blue);
+        color: var(--white);
+        padding: 70px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      .footer-logo p {
+        margin-top: 20px;
+        color: var(--light-blue);
+      }
+
+      .footer-links h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        color: var(--white);
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: var(--light-blue);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+      }
+
+      .footer-newsletter p {
+        color: var(--light-blue);
+        margin-bottom: 20px;
+      }
+
+      .footer-newsletter form {
+        display: flex;
+      }
+
+      .footer-newsletter input {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+      }
+
+      .footer-newsletter button {
+        background: var(--primary-blue);
+        color: var(--white);
+        border: none;
+        padding: 0 20px;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .footer-newsletter button:hover {
+        background: var(--accent-blue);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-legal {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .footer-legal a {
+        color: var(--light-blue);
+        margin-left: 20px;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-legal a:hover {
+        color: var(--white);
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .path-steps {
+          flex-direction: column;
+          gap: 40px;
+        }
+
+        .path-steps::before {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          background: var(--primary-blue);
+          width: 100%;
+          flex-direction: column;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+          padding: 20px 0;
+          transition: left 0.3s ease;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .nav-link {
+          display: block;
+          padding: 15px 20px;
+        }
+
+        .courses-hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+          gap: 15px;
+        }
+
+        .footer-legal {
+          justify-content: center;
+        }
+
+        .footer-legal a {
+          margin: 0 10px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .section-title h2 {
+          font-size: 2rem;
+        }
+
+        .courses-hero {
+          padding: 130px 0 80px;
+        }
+
+        .courses-hero-content h1 {
+          font-size: 2rem;
+        }
+
+        .benefits,
+        .courses,
+        .video-section,
+        .learning-path,
+        .testimonials,
+        .cta {
+          padding: 70px 0;
+        }
+
+        .logo-text {
+          font-size: 1.5rem;
+        }
+
+        .logo-img {
+          width: 40px;
+          height: 40px;
+        }
+
+        .footer-newsletter form {
+          flex-direction: column;
+        }
+
+        .footer-newsletter input {
+          border-radius: 5px;
+          margin-bottom: 10px;
+        }
+
+        .footer-newsletter button {
+          border-radius: 5px;
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="container">
+        <a href="#" class="logo-container">
+          <img
+            src="./img/goodylogo.jpg"
+            alt="GoodiSoft Logo"
+            class="logo-img" style="border-radius: 100%;"
+          />
+          <span class="logo-text">GoodiSoft</span>
+        </a>
+        <div class="menu-toggle" id="mobile-menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="./goodi.html" class="nav-link">Home</a></li>
+          <li><a href="./about.html" class="nav-link">About Us</a></li>
+          <li><a href="./services.html" class="nav-link">Services</a></li>
+          <li><a href="./freecourse.html" class="nav-link">Free Courses</a></li>
+          <li><a href="./contact.html" class="nav-link">Contact</a></li>
+          <li>
+            <a href="./IT.html" class="nav-link contact-btn">Apply for IT</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="courses-hero">
+      <div class="container">
+        <div class="courses-hero-content">
+          <h1>Free Programming Courses</h1>
+          <p>
+            Start your coding journey with our completely free courses designed
+            for beginners and intermediate learners
+          </p>
+          <a href="#courses" class="btn">Explore Courses</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Learn With Us?</h2>
+          <div class="underline"></div>
+          <p>
+            Our free courses offer exceptional value and learning opportunities
+          </p>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <h3>Completely Free</h3>
+            <p>Access all course materials without any cost or hidden fees</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-laptop"></i>
+            </div>
+            <h3>Hands-on Projects</h3>
+            <p>Learn by building real-world applications and projects</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h3>Expert Instructors</h3>
+            <p>Learn from industry professionals with years of experience</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Community Support</h3>
+            <p>Join our community of learners and get help when you need it</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Free Courses</h2>
+          <div class="underline"></div>
+          <p>
+            Start your programming journey with these completely free courses
+          </p>
+        </div>
+        <div class="courses-grid">
+          <div class="course-card">
+            <div class="course-image">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/GpRFcmsXo3o?si=jZGbXKdvKWwNVFCs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <div class="course-badge">FREE</div>
+            </div>
+            <div class="course-content">
+              <h3>Python Basics</h3>
+              <p>
+                Learn the fundamentals of Python programming in this 4-week
+                introductory course.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 4 Weeks</span>
+                <span class="course-level">Beginner</span>
+              </div>
+              <a href="#" class="btn">Enroll Now</a>
+            </div>
+          </div>
+          <div class="course-card">
+            <div class="course-image">
+             <iframe width="560" height="315" src="https://www.youtube.com/embed/UVHlYK2dBsM?si=qPT4HPCfq2c4lIvw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <div class="course-badge">FREE</div>
+            </div>
+            <div class="course-content">
+              <h3>Web Development</h3>
+              <p>
+                HTML, CSS, and JavaScript fundamentals for building modern
+                websites.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 6 Weeks</span>
+                <span class="course-level">Beginner</span>
+              </div>
+              <a href="#" class="btn">Enroll Now</a>
+            </div>
+          </div>
+          <div class="course-card">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/AratumnGCC0?si=8Oi9dCvu9kpJ0ufA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="course-content">
+              <h3>JavaScript Fundamentals</h3>
+              <p>
+                Master the language of the web with this comprehensive
+                JavaScript course.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 5 Weeks</span>
+                <span class="course-level">Intermediate</span>
+              </div>
+              <a href="#" class="btn">Enroll Now</a>
+            </div>
+          </div>
+          <div class="course-card">
+            <div class="course-image">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/tE671_0rfh0?si=tdBuVcqj_7KyvwWA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <div class="course-badge">FREE</div>
+            </div>
+            <div class="course-content">
+              <h3>Node.js Intro</h3>
+              <p>
+                Introduction to data analysis and visualization with Python.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 5 Weeks</span>
+                <span class="course-level">Intermediate</span>
+              </div>
+              <a href="#" class="btn">Enroll Now</a>
+            </div>
+          </div>
+          <div class="course-card">
+            <div class="course-image">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/XcliPjqhNs8?si=daNHYJK3vKxYztjF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <div class="course-badge">FREE</div>
+            </div>
+            <div class="course-content">
+              <h3>Mobile App Development</h3>
+              <p>
+                Learn to build cross-platform mobile apps with React Native.
+              </p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 8 Weeks</span>
+                <span class="course-level">Intermediate</span>
+              </div>
+              <a href="#" class="btn">Enroll Now</a>
+            </div>
+          </div>
+          <div class="course-card">
+            <div class="course-image">
+              <img
+                src="https://images.unsplash.com/photo-1563207153-f403bf289096?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80"
+                alt="Databases"
+              />
+              <div class="course-badge">FREE</div>
+            </div>
+            <div class="course-content">
+              <h3>Database Essentials</h3>
+              <p>Learn SQL and database management for web applications.</p>
+              <div class="course-meta">
+                <span><i class="far fa-clock"></i> 4 Weeks</span>
+                <span class="course-level">Beginner</span>
+              </div>
+              <a href="#" class="btn">Enroll Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Free Coding Tutorial</h2>
+          <div class="underline"></div>
+          <p>
+            Watch this introductory Python tutorial to get started with
+            programming
+          </p>
+        </div>
+        <div class="video-container">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/GpRFcmsXo3o?si=jZGbXKdvKWwNVFCs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="video-info">
+          <h3>Python Programming for Absolute Beginners</h3>
+          <p>
+            In this comprehensive tutorial, you'll learn the fundamentals of
+            Python programming, including variables, data types, control
+            structures, functions, and more. This is the perfect starting point
+            for your coding journey!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Path Section -->
+    <section class="learning-path">
+      <div class="container">
+        <div class="section-title">
+          <h2>Your Learning Path</h2>
+          <div class="underline"></div>
+          <p>Follow this structured path to become a proficient programmer</p>
+        </div>
+        <div class="path-steps">
+          <div class="path-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Start with Basics</h3>
+              <p>
+                Begin with Python or JavaScript fundamentals to understand
+                programming concepts
+              </p>
+            </div>
+          </div>
+          <div class="path-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Learn Web Development</h3>
+              <p>
+                Master HTML, CSS, and JavaScript to build interactive websites
+              </p>
+            </div>
+          </div>
+          <div class="path-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Explore Backend</h3>
+              <p>Dive into server-side programming, databases, and APIs</p>
+            </div>
+          </div>
+          <div class="path-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Build Projects</h3>
+              <p>Apply your knowledge by building real-world applications</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>Student Success Stories</h2>
+          <div class="underline"></div>
+          <p>Hear from students who started with our free courses</p>
+        </div>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              I started with zero coding knowledge. The free Python course gave
+              me the foundation I needed to land my first job as a junior
+              developer within 6 months!
+            </div>
+            <div class="testimonial-author">
+              <img
+                src="https://randomuser.me/api/portraits/women/65.jpg"
+                alt="Maria Rodriguez"
+              />
+              <div class="author-info">
+                <h4>Maria Rodriguez</h4>
+                <p>Junior Python Developer</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              The free web development course was better than many paid courses
+              I've taken. The projects were challenging and really prepared me
+              for real-world work.
+            </div>
+            <div class="testimonial-author">
+              <img
+                src="https://randomuser.me/api/portraits/men/42.jpg"
+                alt="James Wilson"
+              />
+              <div class="author-info">
+                <h4>James Wilson</h4>
+                <p>Frontend Developer</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              As a college student, I couldn't afford expensive coding
+              bootcamps. These free courses gave me the skills I needed to get
+              an internship at a tech company.
+            </div>
+            <div class="testimonial-author">
+              <img
+                src="https://randomuser.me/api/portraits/women/32.jpg"
+                alt="Sarah Johnson"
+              />
+              <div class="author-info">
+                <h4>Sarah Johnson</h4>
+                <p>Computer Science Student</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Start Learning Today</h2>
+          <p>
+            Join over 50,000 students who have launched their tech careers with
+            our free courses
+          </p>
+          <a href="#courses" class="btn">Browse All Courses</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <a href="#" class="logo-container">
+              <img
+                src="./img/goodilogo.jpg"
+                alt="GoodiSoft Logo"
+                class="logo-img"
+              />
+              <span class="logo-text">GoodiSoft</span>
+            </a>
+            <p>
+              Empowering the next generation of developers through quality
+              education.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Free Courses</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h3>Courses</h3>
+            <ul>
+              <li><a href="#">Web Development</a></li>
+              <li><a href="#">Mobile Development</a></li>
+              <li><a href="#">Data Science</a></li>
+              <li><a href="#">Cyber Security</a></li>
+              <li><a href="#">Cloud Computing</a></li>
+            </ul>
+          </div>
+          <div class="footer-newsletter">
+            <h3>Newsletter</h3>
+            <p>Subscribe to get updates on new courses and offers.</p>
+            <form>
+              <input type="email" placeholder="Your Email" />
+              <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2023 GoodiSoft Technology. All Rights Reserved.</p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 GoodiSoft Technology. All Rights Reserved.</p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const mobileMenu = document.getElementById("mobile-menu");
+      const navMenu = document.querySelector(".nav-menu");
+
+      mobileMenu.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+        mobileMenu.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a nav link
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+          mobileMenu.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
